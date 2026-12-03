@@ -1,0 +1,200 @@
+/* A paleta e o tipo exatamente como `start.mjs css` imprimiu
+   (cool-grey-cobalt, newsreader: o segundo par, porque o hanken passava de 3 linhas no h1 do hero no teste de 45 caracteres). Vem depois dos links do kit. */
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+}
+
+/* CSS da página: só o que fica dentro de um visual, mais um --p-h por grupo de cards. */
+
+/* O quadro de código do hero: o arquivo real em uma janela de editor escura. */
+.code-shot {
+  display: flex;
+  flex-direction: column;
+  background: #0b0c0e;
+  color: #d9dce2;
+}
+.code-shot__tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  font-size: 14px;
+  color: #b3b8c2;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+.code-shot__lang {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #e76f00;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.code-shot__pre {
+  margin: 0;
+  padding: 24px 24px 24px 0;
+  overflow: hidden;
+  font: 14px/1.7 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code-shot .blk { display: block; }
+.code-shot .blk + .blk { margin-top: 22px; }
+/* número à esquerda, e a linha longa quebra recuada sob o próprio texto */
+.code-shot .ln { display: block; padding-left: 76px; text-indent: -76px; }
+.code-shot .ln::before { content: attr(data-n); display: inline-block; width: 56px; margin-right: 20px; text-indent: 0; text-align: right; color: #6b7280; }
+.code-shot .k { color: #8ab4ff; }
+.code-shot .a { color: #f5c26b; }
+.code-shot .s { color: #9fdc9a; }
+.code-shot .c { color: #9aa1ad; }
+/* com o nome grande em cima, o quadro fica mais baixo: as linhas opcionais saem em toda largura */
+.code-shot .ln--opt { display: none; }
+/* espaço para o card do ADR, que flutua sobre o pé do quadro */
+.hero--bold .code-shot__pre { padding-bottom: 104px; }
+@media (max-width: 639px) {
+  .code-shot__pre { font-size: 12px; padding-right: 16px; }
+  .code-shot .ln { padding-left: 44px; text-indent: -44px; }
+  .code-shot .ln::before { width: 32px; margin-right: 12px; }
+  .code-shot .blk--more { display: none; }
+}
+
+/* Sobre: a linha do tempo sob a frase do momento. */
+.about__note { margin-top: var(--s-7); max-width: 60ch; font-size: var(--t-lead); color: var(--muted); }
+.about__rows { margin-top: var(--s-7); max-width: 736px; }
+
+/* Projeto em destaque: os fatos como linhas simples. */
+.featured__text > * + * { margin-top: var(--s-5); }
+
+/* Projetos de estudo: um --p-h para os quatro painéis. */
+/* painel chapado na cor de superfície: o chão iluminado do kit é só para páginas de tecnologia */
+#estudos .panel { --p-h: 280px; --ground-bg: var(--surface); }
+@media (max-width: 639px) { #estudos .panel { --p-h: 140px; } }
+/* tablet: os quatro cards cabem numa tela, em 2x2 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #estudos { --h: 1; }
+  #estudos > .wrap { display: block; }
+  #estudos > .wrap > .grid { margin-top: var(--s-6); }
+  #estudos .panel { --p-h: 160px; }
+}
+/* o diagrama é uma imagem parada nesta página: sem transição de cor ao entrar na tela */
+#estudos .dg .dg-node, #estudos .dg .dg-node::before, #estudos .dg .dg-node::after { transition: none !important; }
+.study__icons {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+}
+
+/* Ferramentas: três cards, os ícones num painel chapado. */
+#ferramentas .panel { --p-h: 400px; --ground-bg: var(--surface); }
+#ferramentas .panel--top { aspect-ratio: auto; height: var(--p-h); }
+/* no tablet os três cards ficam lado a lado, numa tela */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #ferramentas .tools__card { grid-column: auto / span 4; }
+  #ferramentas .panel { --p-h: 520px; }
+}
+@media (max-width: 639px) { #ferramentas .panel { --p-h: 240px; } }
+.tools__icons {
+  position: absolute; inset: 0;
+  display: flex; flex-wrap: wrap; align-content: center; justify-content: center;
+  gap: 12px; padding: var(--s-5);
+}
+
+/* o painel dos ícones responde ao ponteiro como uma foto: cresce 3% dentro do quadro */
+#estudos .panel { overflow: clip; }
+html:not([data-motion="off"]) .study__icons { transition: transform 220ms cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) .card--open:hover .study__icons { transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) { .card--open:hover .study__icons { transform: none !important; } }
+
+/* rodapé no tablet: a marca numa linha, as duas colunas dividindo a seguinte */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .footer .closing__links .grid > .span-6 { grid-column: 1 / -1; }
+  .footer .closing__links .footer__col { grid-column: auto / span 6; }
+}
+
+/* o card com ícones escurece o painel ao passar o ponteiro, além de subir 2px */
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) #estudos .card--open:hover > .panel { background: color-mix(in oklab, var(--surface) 90%, var(--ink)); }
+}
+@media (max-width: 639px) {
+  /* quatro células iguais de borda a borda do painel, cada ícone no meio da sua */
+  .study__icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .study__cell { display: grid; place-items: center; }
+  .study__icons .ic-tile { --tile: 56px; }
+  .footer__legal > span:nth-of-type(2) { display: none; }
+  .footer .closing__links .footer__lede { display: none; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .footer__legal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+}
+
+/* ---------------------------------------------------------------- bolder: hero e destaque */
+/* o nome na escala máxima do sistema, de borda a borda da grade, e o resto abaixo dele */
+.hero--bold > .wrap { display: flex; flex-direction: column; justify-content: center; gap: var(--s-7); }
+.hero--bold .hero__name {
+  margin: 0;
+  font-size: clamp(3.25rem, 7.2vw, 6rem);
+  line-height: .95;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hero > .wrap > .hero__grid { flex: none; height: auto; align-items: end; }
+.hero--bold .hero__media { height: auto; align-self: end; }
+.hero--bold .hero__text { align-self: end; }
+.hero--bold .hero__text > * + * { margin-top: var(--s-5); }
+.hero__role { font-family: var(--font-display); font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); }
+.hero__open { color: var(--accent); }
+.hero__lead { color: var(--muted); max-width: 46ch; }
+.hero--bold .code-shot__pre { font-size: 13px; }
+@media (max-width: 1023px) { .hero--bold .hero__text { align-self: start; } }
+
+.featured__title {
+  max-width: 16ch;
+  margin: 0 0 var(--s-7);
+  font-size: clamp(2.5rem, 5.4vw, 5rem);
+  line-height: .98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.featured__grid { align-items: end; }
+.featured__photo { --ratio: 64%; }
+@media (max-width: 1023px) {
+  .featured__grid > * { grid-column: 1 / -1; }
+  .featured__photo { --ratio: 56%; }
+}
+
+/* seleção e foco no tom da página */
+::selection { background: var(--accent); color: var(--accent-ink, #fff); }
+
+/* ---------------------------------------------------------------- GSAP */
+/* até a entrada montar, o hero não pisca: o script do <head> libera em 3 s se o GSAP falhar */
+.js-motion:not(.motion-ready) :is(.hero__name, .hero__text, .hero__media) { visibility: hidden; }
+.read-progress {
+  position: fixed; inset: 0 0 auto; z-index: 1000; height: 3px;
+  background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .read-progress { display: none; } }
+
+/* no celular o card do ADR desce para baixo do código, em vez de cobri-lo */
+@media (max-width: 639px) {
+  .hero--bold .code-shot__pre { padding-bottom: 16px; }
+  .hero--bold .ly-float { position: static; margin: 0 16px 16px; }
+}
+/* o botão do fechamento no tamanho do conteúdo, não esticado na largura toda */
+.closing__cta > .btn { align-self: flex-start; justify-self: start; width: auto; }

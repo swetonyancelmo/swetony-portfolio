@@ -1,0 +1,20 @@
+{
+  "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+  "photos": [
+    {
+      "file": "photo-f92780958.webp",
+      "files": [
+        "photo-f92780958-500.webp",
+        "photo-f92780958-960.webp",
+        "photo-f92780958.webp"
+      ],
+      "id": "f92780958",
+      "alt": "Parque Nacional do Catimbau - Eulália Giles (35)",
+      "by": "Eulalia Giles",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_do_Catimbau_-_Eul%C3%A1lia_Giles_(35).jpg",
+      "source": "Wikimedia Commons"
+    }
+  ]
+}
