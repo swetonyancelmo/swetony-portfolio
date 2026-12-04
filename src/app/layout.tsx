@@ -1,40 +1,52 @@
-import type { Metadata } from "next";
-import { Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
-import { ThemeProvider } from "next-themes";
+import type { Metadata, Viewport } from "next";
+import { KitScripts } from "@/components/KitScripts";
 import { site } from "@/data/site";
-import "./globals.css";
 
-const instrument = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+const title = "Swetony Ancelmo: dev full stack com foco em backend";
+const description =
+  "Estagiário full stack na Marques Consult, com NestJS, Next.js e PostgreSQL em produção, e projetos próprios em Java e Spring Boot.";
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.role}`,
-  description: site.tagline,
+  title,
+  description,
   metadataBase: new URL(site.url),
+  icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
   openGraph: {
-    title: `${site.name} — ${site.role}`,
-    description: site.tagline,
+    title,
+    description: "Estágio em sistemas de saúde em produção e projetos em Java, Spring Boot e NestJS.",
     type: "website",
     locale: "pt_BR",
+    images: ["/share.jpg"],
   },
+  twitter: { card: "summary_large_image" },
+  other: { "site-kind": "other", "page-type": "service" },
 };
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#eef0f3",
+};
+
+/* Ordem do kit: system.css, cards, motion, layout, ícones; por
+   último page.css, com o :root da paleta e da fonte sorteadas. Fica em
+   public/ (e não importado aqui) porque o Next põe o CSS importado antes
+   destes links, e o system.css passaria por cima da paleta. */
+const styles = [
+  "/assets/system.css",
+  "/assets/ui/cards.css",
+  "/assets/motion/motion.css",
+  "/assets/layout/layout.css",
+  "/assets/icons/icon.css",
+  "/assets/page.css",
+];
+
+// A guarda dos momentos e a do hero, antes da primeira pintura.
+const guards =
+  "document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);" +
+  // o hero fica escondido só até o GSAP montar a entrada; em 3 s aparece de qualquer jeito
+  "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3000)}";
 
 export default function RootLayout({
   children,
@@ -42,13 +54,30 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
+      data-type="service"
+      data-radius="soft"
+      data-buttons="tonal"
+      data-motion=""
       suppressHydrationWarning
-      className={`${instrument.variable} ${manrope.variable} ${jetbrains.variable}`}
     >
-      <body>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
-        </ThemeProvider>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap"
+        />
+        {styles.map((href) => (
+          <link key={href} rel="stylesheet" href={href} />
+        ))}
+        <script dangerouslySetInnerHTML={{ __html: guards }} />
+        <link rel="modulepreload" href="/assets/moments/moments.js" />
+        <link rel="modulepreload" href="/assets/moments/lib.js" />
+        <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
+      </head>
+      <body suppressHydrationWarning>
+        {children}
+        <KitScripts />
       </body>
     </html>
   );

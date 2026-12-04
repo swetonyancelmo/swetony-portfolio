@@ -1,41 +1,47 @@
-import Link from "next/link";
-import { site } from "@/data/site";
-import { MobileMenu } from "./MobileMenu";
-import { ThemeToggle } from "./ThemeToggle";
+import { mailto } from "@/data/site";
 
-const links = [
-  { href: "#sobre", label: "sobre" },
-  { href: "#stack", label: "stack" },
-  { href: "#projetos", label: "projetos" },
-  { href: "#contato", label: "contato" },
+export const navLinks = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#projetos", label: "Projetos" },
+  { href: "#ferramentas", label: "Ferramentas" },
 ];
+
+export function Logo() {
+  return (
+    <a className="nav__logo" href="#top">
+      <span className="mark" data-mark="dots" aria-hidden="true" />
+      Swetony Ancelmo
+    </a>
+  );
+}
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="#top" className="font-display text-xl tracking-tight">
-          {site.name.split(" ")[0]}
-          <span className="text-copper">.</span>
-        </Link>
-
-        <nav aria-label="Seções" className="hidden items-center gap-6 md:flex">
-          {links.map((l, i) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-2 transition-colors hover:text-copper"
-            >
-              <span className="mr-1.5 text-copper">0{i + 1}</span>
-              {l.label}
-            </a>
+    <header className="nav nav--split">
+      <div className="wrap nav__bar">
+        <a className="skip-link" href="#top">
+          Pular para o conteúdo
+        </a>
+        <Logo />
+        <nav className="nav__links" aria-label="Seções">
+          {navLinks.map((l) => (
+            <div className="nav__item" key={l.href}>
+              <a className="nav__link" href={l.href}>
+                {l.label}
+              </a>
+            </div>
           ))}
         </nav>
-
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <MobileMenu links={links} />
+        <div className="nav__actions">
+          <a className="btn btn--primary" href={mailto}>
+            Enviar um e-mail
+          </a>
         </div>
+        <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </button>
       </div>
     </header>
   );

@@ -1,95 +1,124 @@
-import { site } from "@/data/site";
+import { mailto } from "@/data/site";
+import { Arrow } from "./Arrow";
+
+/*
+ * O quadro do hero é código real, não ilustração: SegurancaConfig.java da API
+ * da Amigos do Nordeste (github.com/swetonyancelmo/amigos-do-nordeste-api),
+ * linhas 62-65 e 92-104, com a numeração do arquivo (o recuo do segundo
+ * bloco foi reduzido de 16 para 4 espaços para caber no quadro).
+ */
+// [número da linha, texto, sai abaixo de 1280px para o quadro caber sem cortar
+// texto (no celular fica só o primeiro trecho)]
+const excerpt: [number, string, boolean?][] = [
+  [62, "@Bean"],
+  [63, "public PasswordEncoder passwordEncoder() {"],
+  [64, "    return new Argon2PasswordEncoder(16, 32, 1, 65536, 3);"],
+  [65, "}"],
+  [92, "    // Troca do codigo de convite pelo token do aparelho. Aberta porque e", true],
+  [93, "    // ela que da o acesso; o limite de tentativas por IP esta no service.", true],
+  [94, '    .requestMatchers(HttpMethod.POST, "/api/agentes/ativar").permitAll()'],
+  [95, "    // A unica porta do aparelho da agente. So AGENTE: o administrador"],
+  [96, "    // nao envia pre-cadastro, ele aprova."],
+  [97, '    .requestMatchers(HttpMethod.POST, "/api/pre-cadastros").hasRole("AGENTE")'],
+  [98, "    // O aparelho pergunta se o que ELE enviou foi aprovado ou devolvido:", true],
+  [99, "    // so id, situacao e motivo, filtrado pela agente do token.", true],
+  [100, '    .requestMatchers(HttpMethod.GET, "/api/pre-cadastros/situacao").hasRole("AGENTE")', true],
+  [101, "    // Lista de comunidades para a agente escolher offline, sem digitar.", true],
+  [102, "    // So id, nome e municipio: nada de lider nem de familia.", true],
+  [103, '    .requestMatchers(HttpMethod.GET, "/api/comunidades/opcoes").hasRole("AGENTE")'],
+  [104, '    .anyRequest().hasRole("ADMIN"))'],
+];
+
+// Os dois trechos do arquivo, separados pelo salto de 65 para 92.
+const blocks = [excerpt.filter(([n]) => n < 92), excerpt.filter(([n]) => n >= 92)];
+
+// Sem a flag g: split com grupo de captura já devolve as palavras, e test()
+// não guarda estado entre chamadas.
+const KEYWORDS = /\b(public|return|new)\b/;
+
+/** Realce mínimo de sintaxe: comentário, string, palavra-chave, anotação. */
+function Line({ text }: { text: string }) {
+  if (text.trimStart().startsWith("//")) return <span className="c">{text}</span>;
+  const parts = text.split(/("[^"]*"|@\w+)/g);
+  return (
+    <>
+      {parts.map((p, i) => {
+        if (p.startsWith('"')) return <span key={i} className="s">{p}</span>;
+        if (p.startsWith("@")) return <span key={i} className="a">{p}</span>;
+        const words = p.split(KEYWORDS);
+        return words.map((w, j) =>
+          KEYWORDS.test(w) ? (
+            <span key={`${i}-${j}`} className="k">{w}</span>
+          ) : (
+            w
+          ),
+        );
+      })}
+    </>
+  );
+}
 
 export function Hero() {
-  // Animação de entrada em CSS puro (classe .rise): não depende de hidratação,
-  // então o h1 (elemento LCP) pinta assim que a fonte chega.
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden border-b border-line"
-      aria-labelledby="hero-title"
-    >
-      <div
-        className="grid-lines pointer-events-none absolute inset-0 hidden lg:block"
-        aria-hidden
-      />
-
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:pb-32 lg:pt-28">
-        {/* Coluna principal */}
-        <div className="lg:col-span-8">
-          <p
-            style={{ animationDelay: "0s" }}
-            className="rise mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-2"
-          >
-            {site.role} <span className="text-copper">/</span> estagiário na{" "}
-            {site.company} <span className="text-copper">/</span> ADS · UNIBRA
-          </p>
-
-          <h1
-            id="hero-title"
-            style={{ animationDelay: "0.08s" }}
-            className="rise font-display text-[clamp(3.2rem,9vw,7.5rem)] leading-[0.92] tracking-[-0.02em]"
-          >
-            {site.name.split(" ")[0]}
-            <br />
-            <span className="italic text-ink-2">
-              {site.name.split(" ").slice(1).join(" ")}
-            </span>
-          </h1>
-
-          <p
-            style={{ animationDelay: "0.18s" }}
-            className="rise mt-8 max-w-xl text-lg leading-relaxed text-ink-2 sm:text-xl"
-          >
-            {site.tagline}
-          </p>
+    <section className="hero hero--split hero--bold" aria-labelledby="hero-h">
+      <div className="wrap">
+        <h1 id="hero-h" className="hero__name">
+          Swetony Ancelmo
+        </h1>
+        <div className="hero-text grid hero__grid">
+          <div className="hero__text span-5">
+            <p className="hero__role">
+              Dev full stack com foco em backend. <span className="hero__open">Aberto a oportunidades.</span>
+            </p>
+            <p className="hero__lead">
+              Estagiário na Marques Consult desde nov/2025: mantenho uma plataforma de indicadores de
+              saúde pública em produção, com APIs GraphQL em NestJS, ETL em Python e relatórios em Next.js.
+            </p>
+            <div className="btn-row">
+              <a className="btn btn--primary" href={mailto}>
+                Enviar um e-mail
+                <Arrow />
+              </a>
+              <a className="btn btn--secondary" href="#projetos">
+                Ver os projetos
+              </a>
+            </div>
+          </div>
 
           <div
-            style={{ animationDelay: "0.28s" }}
-            className="rise mt-10 flex flex-wrap items-center gap-x-8 gap-y-4"
+            className="hero__media span-7 start-6 code-shot"
+            data-visual
+            role="img"
+            aria-label="Trecho de SegurancaConfig.java da API da Amigos do Nordeste: senha com Argon2 e rotas do aparelho da agente liberadas só para o papel AGENTE; todo o resto exige ADMIN."
           >
-            <a href="#projetos" className="link-copper font-display text-2xl">
-              Ver projetos <span aria-hidden>→</span>
-            </a>
-            <a
-              href="#contato"
-              className="font-mono text-[12px] uppercase tracking-[0.16em] text-ink-2 transition-colors hover:text-copper"
-            >
-              ou fale comigo <span aria-hidden>↘</span>
-            </a>
+            <div className="code-shot__tab" aria-hidden="true">
+              <span className="code-shot__lang">J</span>
+              SegurancaConfig.java
+            </div>
+            <pre className="code-shot__pre" aria-hidden="true">
+              <code>
+                {blocks.map((b, bi) => (
+                  <span key={bi} className={bi ? "blk blk--more" : "blk"}>
+                    {b.map(([n, text, optional]) => (
+                      <span key={n} className={optional ? "ln ln--opt" : "ln"} data-n={n}>
+                        <span className="lc">
+                          <Line text={text} />
+                        </span>
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </code>
+            </pre>
+            <div className="ly-float">
+              <div className="ly-float__row">
+                <span>ADR-0002</span>
+                <span>autenticação</span>
+              </div>
+              <div className="ly-float__title">Rota nova nasce só para ADMIN</div>
+            </div>
           </div>
         </div>
-
-        {/* Bloco "status do sistema" */}
-        <aside
-          style={{ animationDelay: "0.36s" }}
-          className="rise self-end lg:col-span-4"
-          aria-label="Resumo rápido"
-        >
-          <div className="border border-line bg-surface p-5 font-mono text-[12px] leading-6">
-            <div className="mb-3 flex items-center justify-between border-b border-line pb-3 text-[10px] uppercase tracking-[0.18em] text-ink-2">
-              <span>status.yaml</span>
-              <span className="flex items-center gap-1.5 text-olive">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-olive" />
-                online
-              </span>
-            </div>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-              <dt className="text-ink-2">stack:</dt>
-              <dd>nestjs · next.js · typeorm · postgres</dd>
-              <dt className="text-ink-2">setor:</dt>
-              <dd>gestão em saúde · desde {site.companySince}</dd>
-              <dt className="text-ink-2">projetos:</dt>
-              <dd>java 21 · spring boot · spring cloud</dd>
-              <dt className="text-ink-2">estudando:</dt>
-              <dd>clean arch · microsserviços · k8s</dd>
-              <dt className="text-ink-2">objetivo:</dt>
-              <dd>estagiário → backend sênior</dd>
-              <dt className="text-ink-2">estado:</dt>
-              <dd className="text-copper">{site.status}</dd>
-            </dl>
-          </div>
-        </aside>
       </div>
     </section>
   );
