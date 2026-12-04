@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 
 const title = "Swetony Ancelmo: dev full stack com foco em backend";
 const description =
-  "Estagiário full stack na Marques Consult, com NestJS, Next.js e PostgreSQL em produção, e projetos próprios em Java e Spring Boot.";
+  "Estagiário full stack na Marques Consult, com NestJS, GraphQL, Next.js, Java e Spring Boot em produção, numa plataforma de indicadores de saúde usada por cerca de 80 municípios.";
 
 // Servidas pelo próprio site (next/font): sem ida ao Google e sem travar a primeira pintura.
 const newsreader = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--font-newsreader" });
