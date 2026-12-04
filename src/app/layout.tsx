@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from "next";
+import { Hanken_Grotesk, Newsreader } from "next/font/google";
 import { KitScripts } from "@/components/KitScripts";
 import { site } from "@/data/site";
 
 const title = "Swetony Ancelmo: dev full stack com foco em backend";
 const description =
   "Estagiário full stack na Marques Consult, com NestJS, Next.js e PostgreSQL em produção, e projetos próprios em Java e Spring Boot.";
+
+// Servidas pelo próprio site (next/font): sem ida ao Google e sem travar a primeira pintura.
+const newsreader = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--font-newsreader" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
 export const metadata: Metadata = {
   title,
@@ -42,10 +47,10 @@ const styles = [
   "/assets/page.css",
 ];
 
-// A guarda dos momentos e a do hero, antes da primeira pintura.
+// A guarda dos momentos e a do quadro de código, antes da primeira pintura.
 const guards =
   "document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);" +
-  // o hero fica escondido só até o GSAP montar a entrada; em 3 s aparece de qualquer jeito
+  // só o quadro de código espera o GSAP (o nome e o texto já nascem visíveis); em 3 s aparece de qualquer jeito
   "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3000)}";
 
 export default function RootLayout({
@@ -54,6 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
+      className={`${newsreader.variable} ${hanken.variable}`}
       data-type="service"
       data-radius="soft"
       data-buttons="tonal"
@@ -61,12 +67,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap"
-        />
         {styles.map((href) => (
           <link key={href} rel="stylesheet" href={href} />
         ))}

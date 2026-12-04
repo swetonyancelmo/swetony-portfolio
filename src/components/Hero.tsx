@@ -68,7 +68,7 @@ export function Hero() {
         <div className="hero-text grid hero__grid">
           <div className="hero__text span-5">
             <p className="hero__role">
-              Dev full stack com foco em backend. <span className="hero__open">Aberto a oportunidades.</span>
+              Dev full stack com foco em backend. Aberto a oportunidades.
             </p>
             <p className="hero__lead">
               Estagiário na Marques Consult desde nov/2025: mantenho uma plataforma de indicadores de
@@ -94,6 +94,8 @@ export function Hero() {
             <div className="code-shot__tab" aria-hidden="true">
               <span className="code-shot__lang">J</span>
               SegurancaConfig.java
+              {/* os comentários vêm do arquivo como estão, sem acento */}
+              <span className="code-shot__src">trecho real do repositório</span>
             </div>
             <pre className="code-shot__pre" aria-hidden="true">
               <code>

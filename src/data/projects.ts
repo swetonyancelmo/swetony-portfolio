@@ -17,6 +17,7 @@ export type Hub = { alt: string; center: HubNode; spokes: [HubNode, HubNode, Hub
 
 /** O painel do card mostra ou os ícones da stack ou o diagrama da arquitetura. */
 export type StudyProject = {
+  /** O nome do repositório no GitHub, mostrado no card. */
   slug: string;
   title: string;
   body: string;
