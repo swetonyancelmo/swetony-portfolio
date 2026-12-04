@@ -10,30 +10,31 @@ export const featured = {
   ],
 };
 
+type Icon = { file: string; name: string; cls?: string };
+/** Um nó do diagrama: `icon` é o arquivo ui-<icon>.svg em public/assets/icons. */
+export type HubNode = { label: string; icon: string };
+export type Hub = { alt: string; center: HubNode; spokes: [HubNode, HubNode, HubNode, HubNode] };
+
+/** O painel do card mostra ou os ícones da stack ou o diagrama da arquitetura. */
 export type StudyProject = {
   slug: string;
   title: string;
   body: string;
   href: string;
-  icons?: { file: string; name: string; cls?: string }[];
-  diagram?: string;
-};
+} & ({ icons: Icon[] } | { hub: Hub });
 
-/* O diagrama do e-commerce é a arquitetura real do repositório: o gateway na
-   frente, o Eureka para descoberta e um serviço (com banco próprio) por domínio. */
-const ecommerceDiagram = JSON.stringify({
-  layout: "hub",
+/* A arquitetura real do e-commerce: o gateway na frente, o Eureka para
+   descoberta e um serviço (com banco próprio) por domínio. */
+const ecommerceHub: Hub = {
   alt: "O API Gateway encaminha para os serviços de catálogo, estoque e pedidos, registrados no Eureka.",
-  center: { label: "API Gateway", icon: "ui:network" },
+  center: { label: "API Gateway", icon: "network" },
   spokes: [
-    { label: "Catálogo", icon: "ui:package" },
-    { label: "Estoque", icon: "ui:warehouse" },
-    { label: "Pedidos", icon: "ui:shopping-cart" },
-    { label: "Eureka", icon: "ui:compass" },
+    { label: "Eureka", icon: "compass" },
+    { label: "Catálogo", icon: "package" },
+    { label: "Pedidos", icon: "shopping-cart" },
+    { label: "Estoque", icon: "warehouse" },
   ],
-  ground: "none",
-  motion: { pulse: "none" },
-});
+};
 
 export const studies: StudyProject[] = [
   {
@@ -41,7 +42,7 @@ export const studies: StudyProject[] = [
     title: "Separa catálogo, estoque e pedidos",
     body: "Spring Cloud com OpenFeign entre pedido e estoque. Se o estoque cai, o Resilience4j abre o circuito e o pedido falha de forma controlada.",
     href: gh("ecommerce-microservices"),
-    diagram: ecommerceDiagram,
+    hub: ecommerceHub,
   },
   {
     slug: "estudeAI",

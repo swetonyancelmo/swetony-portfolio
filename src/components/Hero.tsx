@@ -7,31 +7,30 @@ import { Arrow } from "./Arrow";
  * linhas 62-65 e 92-104, com a numeração do arquivo (o recuo do segundo
  * bloco foi reduzido de 16 para 4 espaços para caber no quadro).
  */
-const excerpt: [number, string][] = [
+// [número da linha, texto, sai abaixo de 1280px para o quadro caber sem cortar
+// texto (no celular fica só o primeiro trecho)]
+const excerpt: [number, string, boolean?][] = [
   [62, "@Bean"],
   [63, "public PasswordEncoder passwordEncoder() {"],
   [64, "    return new Argon2PasswordEncoder(16, 32, 1, 65536, 3);"],
   [65, "}"],
-  [92, "    // Troca do codigo de convite pelo token do aparelho. Aberta porque e"],
-  [93, "    // ela que da o acesso; o limite de tentativas por IP esta no service."],
+  [92, "    // Troca do codigo de convite pelo token do aparelho. Aberta porque e", true],
+  [93, "    // ela que da o acesso; o limite de tentativas por IP esta no service.", true],
   [94, '    .requestMatchers(HttpMethod.POST, "/api/agentes/ativar").permitAll()'],
   [95, "    // A unica porta do aparelho da agente. So AGENTE: o administrador"],
   [96, "    // nao envia pre-cadastro, ele aprova."],
   [97, '    .requestMatchers(HttpMethod.POST, "/api/pre-cadastros").hasRole("AGENTE")'],
-  [98, "    // O aparelho pergunta se o que ELE enviou foi aprovado ou devolvido:"],
-  [99, "    // so id, situacao e motivo, filtrado pela agente do token."],
-  [100, '    .requestMatchers(HttpMethod.GET, "/api/pre-cadastros/situacao").hasRole("AGENTE")'],
-  [101, "    // Lista de comunidades para a agente escolher offline, sem digitar."],
-  [102, "    // So id, nome e municipio: nada de lider nem de familia."],
+  [98, "    // O aparelho pergunta se o que ELE enviou foi aprovado ou devolvido:", true],
+  [99, "    // so id, situacao e motivo, filtrado pela agente do token.", true],
+  [100, '    .requestMatchers(HttpMethod.GET, "/api/pre-cadastros/situacao").hasRole("AGENTE")', true],
+  [101, "    // Lista de comunidades para a agente escolher offline, sem digitar.", true],
+  [102, "    // So id, nome e municipio: nada de lider nem de familia.", true],
   [103, '    .requestMatchers(HttpMethod.GET, "/api/comunidades/opcoes").hasRole("AGENTE")'],
   [104, '    .anyRequest().hasRole("ADMIN"))'],
 ];
 
 // Os dois trechos do arquivo, separados pelo salto de 65 para 92.
 const blocks = [excerpt.filter(([n]) => n < 92), excerpt.filter(([n]) => n >= 92)];
-// Linhas que saem abaixo de 1280px, para o quadro caber sem cortar texto;
-// no celular fica só o primeiro trecho.
-const OPTIONAL = new Set([92, 93, 98, 99, 100, 101, 102]);
 
 // Sem a flag g: split com grupo de captura já devolve as palavras, e test()
 // não guarda estado entre chamadas.
@@ -100,8 +99,8 @@ export function Hero() {
               <code>
                 {blocks.map((b, bi) => (
                   <span key={bi} className={bi ? "blk blk--more" : "blk"}>
-                    {b.map(([n, text]) => (
-                      <span key={n} className={OPTIONAL.has(n) ? "ln ln--opt" : "ln"} data-n={n}>
+                    {b.map(([n, text, optional]) => (
+                      <span key={n} className={optional ? "ln ln--opt" : "ln"} data-n={n}>
                         <span className="lc">
                           <Line text={text} />
                         </span>

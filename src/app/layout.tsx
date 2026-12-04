@@ -29,7 +29,7 @@ export const viewport: Viewport = {
   themeColor: "#eef0f3",
 };
 
-/* Ordem do kit: system.css, cards, motion, layout, ícones, diagramas; por
+/* Ordem do kit: system.css, cards, motion, layout, ícones; por
    último page.css, com o :root da paleta e da fonte sorteadas. Fica em
    public/ (e não importado aqui) porque o Next põe o CSS importado antes
    destes links, e o system.css passaria por cima da paleta. */
@@ -39,13 +39,11 @@ const styles = [
   "/assets/motion/motion.css",
   "/assets/layout/layout.css",
   "/assets/icons/icon.css",
-  "/assets/diagrams/diagram.css",
   "/assets/page.css",
 ];
 
-// A entrada do hero e a guarda dos momentos, antes da primeira pintura.
+// A guarda dos momentos e a do hero, antes da primeira pintura.
 const guards =
-  "document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);" +
   "document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);" +
   // o hero fica escondido só até o GSAP montar a entrada; em 3 s aparece de qualquer jeito
   "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('motion-ready')},3000)}";

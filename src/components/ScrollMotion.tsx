@@ -164,7 +164,7 @@ export function ScrollMotion() {
         { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } },
       );
 
-      // fontes e o diagrama mudam alturas depois do primeiro cálculo
+      // as fontes mudam alturas depois do primeiro cálculo
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
       const late = window.setTimeout(() => ScrollTrigger.refresh(), 1200);
 

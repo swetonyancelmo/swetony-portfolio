@@ -6,12 +6,10 @@ const modules = [
   "/assets/system.js",
   "/assets/motion/motion.js",
   "/assets/layout/layout.js",
-  "/assets/diagrams/mount.js",
 ];
 
 /**
- * Os scripts do kit mexem no DOM (menu do celular, momento de rolagem,
- * diagrama). Carregá-los só depois da hidratação evita que o React encontre
+ * Os scripts do kit mexem no DOM (menu do celular, momento de rolagem). Carregá-los só depois da hidratação evita que o React encontre
  * um DOM diferente do HTML exportado e o recrie, desfazendo o que eles fizeram.
  */
 export function KitScripts() {

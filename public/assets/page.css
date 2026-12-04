@@ -88,8 +88,23 @@
   #estudos > .wrap > .grid { margin-top: var(--s-6); }
   #estudos .panel { --p-h: 160px; }
 }
-/* o diagrama é uma imagem parada nesta página: sem transição de cor ao entrar na tela */
-#estudos .dg .dg-node, #estudos .dg .dg-node::before, #estudos .dg .dg-node::after { transition: none !important; }
+/* Diagrama do e-commerce: o gateway escuro no meio, os serviços nos cantos. */
+.hub { position: absolute; inset: 0; }
+.hub__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hub__lines line { stroke: var(--line-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hub__node {
+  position: absolute; translate: -50% -50%;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: var(--r-sm);
+  background: var(--bg); color: var(--ink); font-size: var(--t-small); white-space: nowrap;
+  box-shadow: 0 0 0 1px var(--line), 0 2px 6px color-mix(in oklab, var(--ink) 8%, transparent);
+}
+.hub__center { left: 50%; top: 50%; padding: 12px 20px; background: var(--ink); color: var(--bg); font-size: var(--t-body); }
+.hub__center .ic { filter: invert(1); }
+@media (max-width: 639px) {
+  .hub__label { display: none; }
+  .hub__node { padding: 10px; }
+}
 .study__icons {
   position: absolute;
   inset: 0;
