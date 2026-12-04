@@ -7,3 +7,4 @@ export const site = {
 };
 
 export const mailto = `mailto:${site.email}`;
+export const cv = "/curriculo-swetony-ancelmo.pdf";

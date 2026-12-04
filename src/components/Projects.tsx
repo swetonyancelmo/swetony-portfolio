@@ -1,9 +1,7 @@
 import { featured, studies, type Hub, type StudyProject } from "@/data/projects";
 
-/* O pico da página: o título na escala do nome do hero, a foto larga à
-   esquerda (abre por clip-path ao rolar) e o texto à direita, invertendo o hero.
-   A foto é do Parque Nacional do Catimbau, na região atendida pela associação
-   (Wikimedia Commons, CC BY-SA 4.0; crédito no rodapé). */
+/* O pico da página: o título na escala do nome do hero, o print do painel web
+   à esquerda (abre por clip-path ao rolar) e o texto à direita, invertendo o hero. */
 export function Featured() {
   return (
     <section className="section featured" id="projetos" aria-labelledby="projetos-h">
@@ -15,12 +13,12 @@ export function Featured() {
           <div className="frame frame--photo featured__photo span-7">
             <img
               className="frame__img"
-              src="/assets/img/photo-f92780958.webp"
-              srcSet="/assets/img/photo-f92780958-500.webp 500w, /assets/img/photo-f92780958-960.webp 960w, /assets/img/photo-f92780958.webp 1280w"
+              src="/assets/img/painel-amigos-do-nordeste.webp"
+              srcSet="/assets/img/painel-amigos-do-nordeste-500.webp 500w, /assets/img/painel-amigos-do-nordeste-960.webp 960w, /assets/img/painel-amigos-do-nordeste.webp 1280w"
               sizes="(max-width: 1023px) 100vw, 800px"
               width={1280}
-              height={851}
-              alt="Caatinga e paredões de arenito no Parque Nacional do Catimbau, no sertão de Pernambuco, ao fim da tarde"
+              height={666}
+              alt="Tela inicial do painel web da Amigos do Nordeste: totais de famílias, pessoas, crianças até 12 anos e famílias sem banheiro, filtros por município e comunidade, a prioridade sugerida de apoio e o mapa das comunidades."
               loading="lazy"
               decoding="async"
             />
@@ -80,8 +78,12 @@ function HubDiagram({ hub }: { hub: Hub }) {
 function StudyCard({ p }: { p: StudyProject }) {
   return (
     <a className="card card--row card--open span-6" href={p.href} target="_blank" rel="noreferrer">
+      <span className="study__repo">{p.slug}</span>
       <h3>{p.title}</h3>
       <p>{p.body}</p>
+      <span className="study__go">
+        Ver no GitHub<span className="sr-only"> (abre em nova aba)</span>
+      </span>
       <div className="panel" data-visual>
         {"hub" in p ? (
           <HubDiagram hub={p.hub} />

@@ -1,4 +1,4 @@
-import { mailto } from "@/data/site";
+import { cv } from "@/data/site";
 
 export const navLinks = [
   { href: "#sobre", label: "Sobre" },
@@ -33,8 +33,8 @@ export function Nav() {
           ))}
         </nav>
         <div className="nav__actions">
-          <a className="btn btn--primary" href={mailto}>
-            Enviar um e-mail
+          <a className="btn btn--secondary" href={cv} download>
+            Baixar currículo
           </a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">

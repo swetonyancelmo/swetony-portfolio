@@ -9,8 +9,11 @@ const timeline = [
    palavra conforme passa pelo meio da tela; sem script fica toda em tinta. */
 export function About() {
   return (
-    <section className="section statement" id="sobre" data-moment="word-highlight" aria-label="Sobre">
+    <section className="section statement" id="sobre" data-moment="word-highlight" aria-labelledby="sobre-h">
       <div className="wrap">
+        <h2 id="sobre-h" className="sr-only">
+          Sobre
+        </h2>
         <p className="mo-wh__text">
           Não me interesso só por código que funciona. Me interesso por entender{" "}
           <strong>o porquê de cada decisão técnica</strong> e os trade-offs que vêm com ela.

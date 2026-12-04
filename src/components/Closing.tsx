@@ -1,5 +1,6 @@
-import { mailto, site } from "@/data/site";
+import { cv, mailto, site } from "@/data/site";
 import { Arrow } from "./Arrow";
+import { CopyEmail } from "./CopyEmail";
 import { Logo, navLinks } from "./Nav";
 
 /* footer.closing: close-type (h2, uma linha, o botão grande) e footer-columns. */
@@ -12,10 +13,19 @@ export function Closing() {
             <h2 id="close-h">Procuro uma vaga júnior em backend</h2>
             <p>Também converso sobre projetos e decisões de arquitetura pelo LinkedIn.</p>
           </div>
-          <a className="btn btn--primary" href={mailto}>
-            Enviar um e-mail
-            <Arrow />
-          </a>
+          <div className="btn-row">
+            <a className="btn btn--primary" href={mailto}>
+              Enviar um e-mail
+              <Arrow />
+            </a>
+            <a className="btn btn--secondary" href={cv} download>
+              Baixar currículo (PDF)
+            </a>
+          </div>
+          <div className="closing__email">
+            <a href={mailto}>{site.email}</a>
+            <CopyEmail email={site.email} />
+          </div>
         </div>
         <div className="closing__links">
           <div className="grid">
@@ -50,10 +60,10 @@ export function Closing() {
             </div>
           </div>
           <div className="footer__legal">
-            <span>&copy; 2026 Swetony Ancelmo</span>
+            <span>&copy; {new Date().getFullYear()} Swetony Ancelmo</span>
             <span>Nomes e logos de produtos são marcas de seus donos.</span>
             <a className="credits" href="/creditos/">
-              Fotografia via Wikimedia Commons
+              Créditos dos ícones
             </a>
           </div>
         </div>
