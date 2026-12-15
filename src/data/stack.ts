@@ -1,56 +1,75 @@
 export type Tool = { name: string; file: string; cls?: string };
 
-export type ToolGroup = { id: string; title: string; line: string; tools: Tool[] };
+export type ToolGroup = { id: string; title: string; tools: Tool[] };
 
-/* Agrupado pelo quanto eu uso, não por categoria: é a pergunta que quem
-   contrata faz. Os arquivos são os ícones reais em public/assets/icons. */
+/* Agrupado por área. Os arquivos são os ícones reais em public/assets/icons;
+   "ic-ink" marca um ícone preto, que o CSS inverte para aparecer no fundo escuro. */
 export const toolGroups: ToolGroup[] = [
   {
-    id: "producao",
-    title: "No estágio, em sistemas no ar",
-    line: "Uso todo dia na Marques Consult",
+    id: "backend",
+    title: "Backend",
     tools: [
+      { name: "Java", file: "java" },
+      { name: "Spring Boot", file: "spring" },
       { name: "NestJS", file: "nestjs" },
-      { name: "GraphQL", file: "graphql" },
       { name: "Node.js", file: "nodejs" },
-      { name: "TypeScript", file: "typescript" },
-      { name: "Next.js", file: "nextjs", cls: "ic-ink" },
-      { name: "React", file: "react" },
-      { name: "PostgreSQL", file: "postgres" },
+      { name: "GraphQL", file: "graphql" },
       { name: "TypeORM", file: "typeorm" },
       { name: "Python", file: "python" },
-      { name: "Kafka", file: "kafka", cls: "ic-tall ic-ink" },
-      { name: "ClickHouse", file: "clickhouse" },
-      { name: "Java 21", file: "java", cls: "ic-tall" },
-      { name: "Spring Boot", file: "spring" },
-      { name: "Docker", file: "docker", cls: "ic-land" },
-      { name: "GitHub", file: "github", cls: "ic-ink" },
-    ],
-  },
-  {
-    id: "projetos",
-    title: "Em projetos próprios e da faculdade",
-    line: "Usei em código meu, fora do estágio",
-    tools: [
-      { name: "React Native", file: "expo", cls: "ic-ink" },
-      { name: "Angular", file: "angular" },
-      { name: "Tailwind CSS", file: "tailwindcss", cls: "ic-land" },
-      { name: "Redis", file: "redis" },
-      { name: "Flyway", file: "flyway", cls: "ic-tall" },
       { name: "Swagger", file: "swagger" },
-      { name: "JUnit 5", file: "junit5", cls: "ic-tall" },
-      { name: "Jest", file: "jest" },
-      { name: "GitHub Actions", file: "github-actions" },
-      { name: "Linux", file: "linux", cls: "ic-tall" },
     ],
   },
   {
-    id: "estudo",
-    title: "Estudando agora",
-    line: "Ainda sem código meu",
+    id: "frontend",
+    title: "Frontend",
     tools: [
-      { name: "Kubernetes", file: "kubernetes" },
-      { name: "AWS", file: "aws", cls: "ic-land" },
+      { name: "TypeScript", file: "typescript" },
+      { name: "React", file: "react" },
+      { name: "Next.js", file: "nextjs", cls: "ic-ink" },
+      { name: "Angular", file: "angular" },
+      { name: "Tailwind CSS", file: "tailwindcss" },
+    ],
+  },
+  {
+    id: "banco",
+    title: "Banco de dados",
+    tools: [
+      { name: "PostgreSQL", file: "postgres" },
+      { name: "ClickHouse", file: "clickhouse" },
+      { name: "Redis", file: "redis" },
+      { name: "Flyway", file: "flyway" },
+    ],
+  },
+  {
+    id: "devops",
+    title: "DevOps e infra",
+    tools: [
+      { name: "Docker", file: "docker" },
+      { name: "GitHub Actions", file: "github-actions" },
+      { name: "Kafka", file: "kafka", cls: "ic-ink" },
+      { name: "Linux", file: "linux" },
+    ],
+  },
+  {
+    id: "ia",
+    title: "IA",
+    tools: [
+      { name: "Claude Code", file: "claude", cls: "ic-ink" },
+      { name: "Gemini API", file: "gemini", cls: "ic-ink" },
+    ],
+  },
+  {
+    id: "mobile",
+    title: "Mobile",
+    tools: [{ name: "React Native", file: "expo", cls: "ic-ink" }],
+  },
+  {
+    id: "outros",
+    title: "Outros",
+    tools: [
+      { name: "Git e GitHub", file: "github", cls: "ic-ink" },
+      { name: "JUnit 5", file: "junit5" },
+      { name: "Jest", file: "jest" },
     ],
   },
 ];

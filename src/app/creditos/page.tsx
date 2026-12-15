@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 
 export default function Creditos() {
   return (
-    <main id="top">
-      <section className="section" aria-labelledby="creditos-h">
-        <div className="wrap stack-4">
+    <main id="conteudo" className="plain">
+      <section aria-labelledby="creditos-h">
+        <div className="wrap">
           <h1 id="creditos-h">Créditos</h1>
           <p>
             Ícones das ferramentas: SVG Logos (Gil Barbara, CC0), Simple Icons (CC0) e Lucide (ISC). Nomes e
